@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shur Resale</title>
+<meta name="theme-color" content="#0a0612">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shur Resale">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0612;--card:#150d24;--line:#2d1d4d;--p:#8b3dff;--p2:#b66bff;--r:#ff2e4d;--t:#f1eaff;--m:#9d8ec0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 15% -10%,#2a0f5c66,transparent),radial-gradient(700px 400px at 95% 0,#ff2e4d22,transparent),var(--bg);color:var(--t);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+.w{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+h1{font-family:Orbitron,sans-serif;font-weight:900;text-align:center;font-size:clamp(30px,8vw,52px);margin:10px 0 2px;letter-spacing:2px;background:linear-gradient(90deg,var(--p2),#fff 50%,var(--r));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--m);font-size:13px;margin-bottom:18px}
+.tabs{display:flex;gap:10px;justify-content:center;margin-bottom:18px}
+.pill{border:1px solid var(--line);background:#1a1030;color:var(--t);padding:10px 20px;border-radius:999px;font:600 15px Inter,sans-serif;cursor:pointer;transition:.2s}
+.pill:hover{border-color:var(--p2);transform:translateY(-1px)}
+.pill.on{background:linear-gradient(135deg,var(--p),#5a1fd1);border-color:var(--p2);box-shadow:0 0 18px #8b3dff77}
+.tabs .pill{font-size:18px;padding:12px 30px;font-family:Orbitron,sans-serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.card h2{font:700 14px Orbitron,sans-serif;margin:0 0 12px;color:var(--p2);letter-spacing:1px}
+.card h2::before{content:"";display:inline-block;width:8px;height:8px;background:var(--r);border-radius:50%;margin-right:8px}
+label.l{display:block;color:var(--m);font-size:12px;margin:10px 0 5px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+input[type=text],input[type=number],select{width:100%;background:#0e0819;color:var(--t);border:1px solid var(--line);border-radius:999px;padding:11px 16px;font:15px Inter,sans-serif;outline:none}
+input:focus,select:focus{border-color:var(--p2)}
+select option{background:#0e0819}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{display:flex;align-items:center;gap:8px;background:#0e0819;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+.chk input{accent-color:var(--r);width:16px;height:16px}
+.chk label:has(input:checked){border-color:var(--r);background:#2a0c18}
+.money{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.box{background:#0e0819;border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.box small{color:var(--m);font-size:12px}
+.box b{display:block;font:700 20px Orbitron,sans-serif;margin-top:4px}
+.good{color:#4dffa6}.bad{color:var(--r)}
+.save{width:100%;margin-top:14px;padding:15px;font-size:17px;background:linear-gradient(135deg,var(--r),var(--p));border:0;border-radius:999px;color:#fff;font:700 17px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 24px #ff2e4d44}
+.save:active{transform:scale(.98)}
+.note{color:var(--m);font-size:12px;margin-top:8px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0e0819;border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin-top:8px;font-size:14px}
+.item .x{background:none;border:1px solid var(--line);color:var(--m);border-radius:999px;width:30px;height:30px;cursor:pointer}
+.hide{display:none}
+input[type=date]{width:100%;background:#0e0819;color:var(--t);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:14px Inter,sans-serif;outline:none;color-scheme:dark}
+.top{display:flex;justify-content:flex-end}.pfb{font-size:14px;padding:9px 18px;background:linear-gradient(135deg,#2a1450,#14091f);border-color:var(--p2)}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px}.mc.hl{border-color:var(--p);box-shadow:0 0 22px #8b3dff44}
+.mt{display:flex;justify-content:space-between;align-items:center;font:700 15px Orbitron,sans-serif;margin-bottom:10px}.mt span{font:12px Inter,sans-serif;color:var(--m)}
+.mr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mr>div{background:#0e0819;border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;font-size:20px}.mr small{display:block;font:11px Inter,sans-serif;color:var(--m)}.mr b{display:block;font:700 15px Orbitron,sans-serif;margin-top:2px}
+.hi{background:#0e0819;border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:10px}.hh{display:flex;justify-content:space-between;align-items:center;color:var(--m);font-size:12px}.hh .x{background:none;border:1px solid var(--line);color:var(--m);border-radius:999px;width:28px;height:28px;cursor:pointer}
+.hn{font:600 16px Inter,sans-serif;margin:6px 0 8px}.hm{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hm span{flex:1;min-width:90px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 10px;font-size:12px;color:var(--m);text-align:center}.hm b{display:block;color:var(--t);font-size:14px}
+.tabs .pill{font-size:15px;padding:9px 22px}.top .pfb{font-size:12.5px;padding:7px 15px}
+.pnav{margin-bottom:12px;gap:6px}.pnav .pill,#e_cat .pill{font-size:12.5px;padding:7px 13px}.pill.add{border-color:var(--r);color:#ff9aab}
+.mt{font-size:14px}.mr b{font-size:14px}.mr>div{font-size:18px}.hh .x{width:24px;height:24px;font-size:11px}.save.sm{padding:11px;font-size:14px;margin-top:12px}
+.sm{display:grid;gap:6px;margin-top:4px}.sm>div{display:flex;justify-content:space-between;align-items:center;background:#0e0819;border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:13px}.sm b{font:700 14px Orbitron,sans-serif}.sm .net{border-color:var(--p)}
+.mnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.mnav button{background:#1a1030;border:1px solid var(--line);color:var(--t);border-radius:999px;width:32px;height:32px;cursor:pointer;font-size:16px}.mnav b{font:700 14px Orbitron,sans-serif}
+.tb{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}.tb th{color:var(--m);font-weight:600;text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}.tb td{padding:7px 4px;border-bottom:1px solid #1d1233}.tb td:nth-child(n+2),.tb th:nth-child(n+2){text-align:right}.tb tr.tot td{font-weight:700;border-bottom:0}
+.aw{display:flex;gap:10px;align-items:center;background:#0e0819;border:1px solid var(--line);border-radius:18px;padding:10px 12px;margin-top:8px}.aw.ok{border-color:#ffd24d88;box-shadow:0 0 14px #ffd24d22}.aw .ic{font-size:26px;width:38px;text-align:center}.aw.lk .ic{filter:grayscale(1);opacity:.45}.aw .tx{flex:1;min-width:0}.aw .tx b{font-size:13.5px;display:block}.aw .tx small{color:var(--m);font-size:11.5px}
+.bar{height:6px;border-radius:99px;background:#241640;margin:6px 0;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--r));border-radius:99px}.aw.ok .bar i{background:linear-gradient(90deg,#ffd24d,#ff9d2e)}
+.tabs .pill{padding:9px 16px}
+.vd{margin-top:8px;border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;text-align:center}.vd:empty{display:none}
+.vd.g{background:#0f3d28;color:#4dffa6;border:1px solid #4dffa6}.vd.b{background:#0d2a52;color:#6ab7ff;border:1px solid #3b8fff}.vd.r{background:#3d0f18;color:#ff6b84;border:1px solid var(--r)}
+.sum{display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap}.pic{width:120px;height:90px;border-radius:18px;background:#0e0819;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:180px}.chip{display:flex;align-items:center;gap:6px;background:#0e0819;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 7px;font-size:12px}.chip svg{width:20px;height:20px;flex:none}.chip.in{border-color:#3b8fff66}.chip.nv{border-color:#76b90088}.chip.am{border-color:#ff2e4d66}
+.ddp.up{top:auto;bottom:calc(100% + 6px)}
+*{-webkit-tap-highlight-color:transparent}
+button,input,select,label{outline:none}
+.chk input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border:2px solid var(--m);border-radius:50%;display:grid;place-content:center;cursor:pointer;transition:.15s;box-shadow:none}
+.chk input:checked{background:var(--r);border-color:var(--r)}
+.chk input:checked::after{content:"✓";color:#fff;font-size:11px;line-height:1;font-weight:700}
+.chk input:focus,.chk input:focus-visible{outline:none;box-shadow:none}
+.dd{position:relative}.dd.open{z-index:60}
+.ddb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0e0819;color:var(--t);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:500 14px Inter,sans-serif;cursor:pointer;text-align:left;transition:.2s}
+.ddb:hover{border-color:var(--p2)}
+.ddb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ddb i{color:var(--p2);font-style:normal;font-size:12px;transition:.2s}
+.dd.open .ddb{border-color:var(--p2);box-shadow:0 0 0 3px #8b3dff33}.dd.open .ddb i{transform:rotate(180deg)}
+.ddp{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);max-height:260px;overflow-y:auto;background:#150d24;border:1px solid var(--p);border-radius:20px;padding:6px;box-shadow:0 14px 40px #000c;scrollbar-width:thin;scrollbar-color:var(--p) transparent}
+.dd.open .ddp{display:block}
+.ddo{padding:9px 14px;border-radius:16px;font-size:13.5px;cursor:pointer;color:var(--t);line-height:1.3}
+.ddo:hover{background:#2a1850}.ddo.on{background:linear-gradient(135deg,var(--p),#5a1fd1);color:#fff}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><button type="button" class="pill pfb" id="pfb">👤 Profile</button></div>
+<h1>Shur Resale</h1>
+<div class="sub">Калькулятор перекупа · Авито</div>
+<div class="tabs">
+<button class="pill on" data-tab="lap">Laptop 💻</button>
+<button class="pill" data-tab="ph">Phone 📱</button>
+<button class="pill" data-tab="bg">Bags 👜</button>
+</div>
+
+<!-- LAPTOP -->
+<section id="lap">
+<div class="card"><h2>МОДЕЛЬ</h2>
+<div class="dd" id="l_nm"><input type="text" id="l_name" placeholder="Например: Asus X550C (необязательно)" autocomplete="off"><div class="ddp" id="l_sg"></div></div>
+<div class="note" id="l_hint"></div>
+<div class="sum"><div class="pic" id="l_pic"></div><div class="chips" id="l_chips"></div></div>
+<div hidden><button type="button" id="l_pick"></button><input type="file" id="l_file"></div>
+</div>
+
+<div class="card"><h2>ПРОЦЕССОР</h2>
+<div class="row" id="l_cpu"></div>
+<label class="l">Поколение (год выпуска)</label>
+<select id="l_gen"></select>
+<label class="l">Тип процессора</label>
+<div class="row" id="l_type"></div>
+</div>
+
+<div class="card"><h2>ВИДЕОКАРТА</h2>
+<select id="l_gpu"></select>
+</div>
+
+<div class="card"><h2>ПАМЯТЬ</h2>
+<div class="grid">
+<div><label class="l">ОЗУ</label><select id="l_ram"></select></div>
+<div><label class="l">SSD</label><select id="l_ssd"></select></div>
+<div><label class="l">HDD</label><select id="l_hdd"></select></div>
+</div>
+</div>
+
+<div class="card"><h2>ЭКРАН</h2>
+<div class="grid">
+<div><label class="l">Диагональ</label><select id="l_diag"></select></div>
+<div><label class="l">Разрешение</label><select id="l_res"></select></div>
+</div>
+</div>
+
+<div class="card"><h2>ДОПОЛНИТЕЛЬНО</h2>
+<div class="grid">
+<div><label class="l">Батарея</label><select id="l_bat"></select></div>
+<div><label class="l">Корпус</label><select id="l_case"></select></div>
+<div><label class="l">Экран (состояние)</label><select id="l_scr"></select></div>
+<div><label class="l">Клавиатура</label><select id="l_key"></select></div>
+</div>
+<div class="chk" style="margin-top:12px"><label><input type="checkbox" id="l_chg" checked> Зарядка в комплекте</label></div>
+</div>
+
+<div class="card"><h2>ПРОБЛЕМЫ</h2>
+<div class="chk" id="l_prob"></div>
+<div class="note">Если всё работает — ничего не отмечай.</div>
+</div>
+
+<div class="card"><h2>ФИНАНСЫ</h2>
+<div class="money">
+<div><label class="l">Купил за, ₽</label><input type="number" id="l_buy" placeholder="0"><div class="vd" id="l_vd"></div></div>
+<div><label class="l">Продал за, ₽</label><input type="number" id="l_sell" placeholder="0"></div>
+<div><label class="l">Скидка на закупку, %</label><input type="number" id="l_disc" value="25"></div>
+<div><label class="l">Дата продажи</label><input type="date" id="l_date"></div>
+</div>
+<div class="res">
+<div class="box"><small>Прибыль</small><b id="l_profit">0 ₽</b></div>
+<div class="box"><small>Рыночная цена (≈)</small><b id="l_est">—</b></div>
+<div class="box"><small>Диапазон</small><b id="l_range" style="font-size:15px">—</b></div>
+<div class="box"><small>Покупать до</small><b id="l_cap">—</b></div>
+<div class="box"><small>Ожид. прибыль</small><b id="l_exp" class="good">—</b></div>
+</div>
+<div class="note">Цена считается по таблице рынка: диапазон по видеокарте + поправки на процессор, ОЗУ, диски, экран и состояние. Для видеокарт, которых нет в таблице, и для ноутбуков без дискретной графики диапазон — моя оценка. «Покупать до» = рынок минус скидка на закупку.</div>
+<button class="save" id="l_save">Сохранить</button>
+</div>
+</section>
+
+<!-- PHONE -->
+<section id="ph" class="hide">
+<div class="card"><h2>МОДЕЛЬ</h2>
+<select id="p_model"></select>
+<div class="note" id="p_nt"></div>
+</div>
+<div class="card"><h2>ХАРАКТЕРИСТИКИ</h2>
+<div class="grid">
+<div><label class="l">Память</label><select id="p_mem"></select></div>
+<div><label class="l">Аккумулятор (ёмкость, %)</label><select id="p_bat"></select></div>
+<div><label class="l">Корпус</label><select id="p_case"></select></div>
+<div><label class="l">Экран</label><select id="p_scr"></select></div>
+</div>
+<div class="chk" style="margin-top:12px">
+<label><input type="checkbox" id="p_box" checked> Коробка / комплект</label>
+</div>
+</div>
+<div class="card"><h2>МИНУСЫ</h2>
+<div class="chk" id="p_prob"></div>
+</div>
+<div class="card"><h2>ФИНАНСЫ</h2>
+<div class="money">
+<div><label class="l">Купил за, ₽</label><input type="number" id="p_buy" placeholder="0"><div class="vd" id="p_vd"></div></div>
+<div><label class="l">Продал за, ₽</label><input type="number" id="p_sell" placeholder="0"></div>
+<div><label class="l">Скидка на закупку, %</label><input type="number" id="p_disc" value="25"></div>
+<div><label class="l">Дата продажи</label><input type="date" id="p_date"></div>
+</div>
+<div class="res">
+<div class="box"><small>Прибыль</small><b id="p_profit">0 ₽</b></div>
+<div class="box"><small>Рыночная цена (≈)</small><b id="p_est">—</b></div>
+<div class="box"><small>Диапазон</small><b id="p_rng" style="font-size:15px">—</b></div>
+<div class="box"><small>Покупать до</small><b id="p_cap">—</b></div>
+<div class="box"><small>Ожид. прибыль</small><b id="p_exp" class="good">—</b></div>
+</div>
+<div class="note">Считается от цены базовой модели с поправками на память, аккумулятор, состояние и минусы.</div>
+<button class="save" id="p_save">Сохранить</button>
+</div>
+</section>
+
+<section id="bg" class="hide">
+<div class="card"><h2>СУМКА</h2>
+<label class="l">Бренд</label><input type="text" id="b_brand" placeholder="Введите название бренда" autocomplete="off">
+<div class="grid"><div><label class="l">Материал</label><select id="b_mat"><option value="0">Искусственная кожа</option><option value="1">Натуральная кожа</option><option value="2">Замшевая</option></select></div>
+<div><label class="l">Тип</label><select id="b_type"><option value="0">С ручками</option><option value="1">На плечо</option><option value="2">Кроссбоди</option><option value="3">Клатч</option><option value="4">Рюкзак</option><option value="5">Шоппер</option><option value="6">Поясная</option><option value="7">Другое</option></select></div></div></div>
+<div class="card"><h2>КОЛИЧЕСТВО И ЦЕНЫ</h2>
+<div class="grid"><div><label class="l">Купил, шт</label><input type="number" id="b_qb" placeholder="0" min="0"></div><div><label class="l">Купил по, ₽ за шт</label><input type="number" id="b_pb" placeholder="0"></div><div><label class="l">Продал, шт</label><input type="number" id="b_qs" placeholder="0" min="0"></div><div><label class="l">Продал по, ₽ за шт</label><input type="number" id="b_ps" placeholder="0"></div><div><label class="l">Дата</label><input type="date" id="b_date"></div></div>
+<div class="res"><div class="box"><small>Выручка</small><b id="b_c1">0 ₽</b></div><div class="box"><small>Прибыль</small><b id="b_c2">0 ₽</b></div><div class="box"><small>На складе</small><b id="b_c3" style="font-size:14px">0 шт</b></div></div>
+<div class="note">Прибыль — с проданных сумок: продано × (цена продажи − цена закупки). В Profile в расход идёт вся закупка (купил × цена), в доход — выручка.</div>
+<div class="note" id="b_msg"></div>
+<button class="save" id="b_save">Сохранить</button></div>
+</section>
+<section id="pf" class="hide">
+<div class="pnav row" id="pnav"><button type="button" class="pill on" data-v="hist">📜 История</button><button type="button" class="pill" data-v="exp">💸 Расходы</button><button type="button" class="pill" data-v="aw">🏆 Награды</button><button type="button" class="pill add" id="pn_add">➕ Расход</button></div>
+<div id="pv_exp" class="hide">
+<div class="card"><h2>ДОБАВИТЬ РАСХОД</h2><div class="row" id="e_cat"></div>
+<div class="grid" style="margin-top:8px"><div><label class="l">Сумма, ₽</label><input type="number" id="e_amt" placeholder="0"></div><div><label class="l">Дата</label><input type="date" id="e_date"></div></div>
+<label class="l">Заметка (необязательно)</label><input type="text" id="e_note" placeholder="Например: SSD 256, реклама" autocomplete="off">
+<button type="button" class="save sm" id="e_add">➕ Добавить расход</button><div class="note" id="e_msg"></div>
+<div class="note">Закупка самих устройств уже считается из сделок — второй раз её сюда не добавляй.</div></div>
+<div class="card"><div class="mnav"><button type="button" id="pm_prev">‹</button><b id="pm_t"></b><button type="button" id="pm_next">›</button></div><div id="e_sum"></div><div id="e_tb"></div><div id="e_con"></div></div>
+<div class="card"><h2>РАСХОДЫ ЗА МЕСЯЦ</h2><div id="e_list"></div></div>
+</div>
+<div id="pv_aw" class="hide"></div>
+<div id="pv_hist">
+<div class="card"><h2>PROFILE · ИСТОРИЯ СДЕЛОК</h2><div class="note" style="margin:0">Все сохранённые покупки и продажи. Месяц считается по дате продажи: оборот = сумма продаж, затраты = сумма покупок.</div></div>
+<div id="pf_m"></div>
+<div class="card"><h2>ВСЕ СДЕЛКИ</h2><div id="pf_h"></div></div>
+<div class="card"><h2>ПРОДАЖИ СУМОК</h2><div id="pf_b"></div></div>
+<div class="card"><h2>ДАННЫЕ · РЕЗЕРВНАЯ КОПИЯ</h2>
+<div class="row"><button type="button" class="pill" id="d_exp" style="font-size:12.5px;padding:7px 14px">⬇️ Экспорт</button><button type="button" class="pill" id="d_imp" style="font-size:12.5px;padding:7px 14px">⬆️ Импорт из файла</button><button type="button" class="pill" id="d_pst" style="font-size:12.5px;padding:7px 14px">📋 Импорт из текста</button></div>
+<input type="file" id="d_file" accept=".json,application/json" style="display:none">
+<textarea id="d_txt" placeholder="Здесь появятся данные для копирования. Для импорта вставь сюда скопированный текст." style="width:100%;height:90px;margin-top:10px;background:#0e0819;color:var(--t);border:1px solid var(--line);border-radius:16px;padding:10px;font:12px Inter,sans-serif"></textarea>
+<div class="note" id="d_msg">Импорт добавляет данные к текущим и ничего не стирает, повторы пропускаются.</div></div></div>
+</section>
+<div class="card" id="oldsaved" style="display:none"><h2>СОХРАНЁННЫЕ</h2><div id="saved"><div class="note">Пока пусто.</div></div></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fill=(id,arr)=>{$(id).innerHTML=arr.map((o,i)=>`<option value="${i}">${o}</option>`).join('')};
+const pills=(id,arr,def)=>{const c=$(id);c.innerHTML=arr.map((a,i)=>`<button type="button" class="pill${i===def?' on':''}" data-i="${i}">${a}</button>`).join('');c.onclick=e=>{const b=e.target.closest('.pill');if(!b)return;[...c.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');c.dataset.v=b.dataset.i;calc()};c.dataset.v=def};
+const pv=id=>+$(id).dataset.v;
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+
+/* ---- данные ноутбуков ---- */
+const CPU=['Pentium','i3','i5','i7'];
+const GEN=['1 поколение — Nehalem (2010)','2 поколение — Sandy Bridge (2011)','3 поколение — Ivy Bridge (2012)','4 поколение — Haswell (2013)','5 поколение — Broadwell (2015)','6 поколение — Skylake (2015)','7 поколение — Kaby Lake (2017)','8 поколение — Coffee Lake / Kaby Lake R (2017–2018)','9 поколение — Coffee Lake Refresh (2019)','10 поколение — Comet Lake / Ice Lake (2019–2020)','11 поколение — Tiger Lake (2020)','12 поколение — Alder Lake (2021)','13 поколение — Raptor Lake (2022)','14 поколение — Raptor Lake Refresh (2023)'];
+const TYPE=['Обычный (U, G, P)','Игровой (H, HQ, HK)'];
+const GPU_OLD=['Встроенная графика','GeForce 720M','GeForce 820M','GeForce 710M/730M','GeForce 740M','GeForce 830M','GeForce 840M','GeForce 920M','GeForce 920MX','GeForce 930M','GeForce 930MX','GeForce 940M','GeForce 940MX','GeForce MX110','GeForce MX130','GeForce 945M','GeForce GT 750M','GeForce GTX 750M','GeForce GTX 850M','GeForce MX150','GeForce MX230','GeForce MX250','GeForce GTX 950M','GeForce GTX 960M','GeForce MX330','GeForce MX350','GeForce GTX 860M','GeForce GTX 965M','GeForce GTX 1050 Mobile','GeForce GTX 870M','GeForce GTX 970M','GeForce GTX 1050 Ti Mobile','GeForce GTX 1650 Mobile','GeForce GTX 980M','GeForce GTX 1060 Mobile','GeForce GTX 1650 Ti Mobile','GeForce GTX 1660 Ti Mobile'];
+const GP=[['Встроенная графика',3,7],['AMD Radeon HD 7xxx/8xxx',4,7.5],['GeForce 720M',4,8],['GeForce 730M',4.5,8.5],['GeForce 820M',5,9],['GeForce 740M',5,9],['GeForce 830M',5.5,9.5],['GeForce 840M',6,10],['GeForce 920M',6,10],['GeForce 920MX',6,10.5],['GeForce 930M',6,11],['GeForce 930MX',6.5,11],['GeForce 940M',7,12],['GeForce 940MX',8,14],['GeForce MX110',6.5,11],['GeForce MX130',8,13],['GeForce 945M',8,13],['GeForce GT 750M',7,12],['GeForce GTX 750M',8,13],['GeForce GTX 850M',9,15],['GeForce MX150',11,17],['GeForce MX230',9,14],['GeForce MX250',12,18],['GeForce GTX 950M',9,15],['GeForce GTX 960M',11,19],['GeForce MX330',11,17],['GeForce MX350',13,20],['GeForce GTX 860M',10,17],['GeForce GTX 965M',13,21],['GeForce GTX 1050 Mobile',15,23],['GeForce GTX 870M',13,22],['GeForce GTX 970M',14,23],['GeForce GTX 1050 Ti Mobile',17,26],['GeForce GTX 1650 Mobile',23,35],['GeForce GTX 980M',17,27],['GeForce GTX 1060 Mobile',19,30],['GeForce GTX 1650 Ti Mobile',25,38],['GeForce GTX 1660 Ti Mobile',30,45]].map(g=>[g[0],g[1]*1000,g[2]*1000]);
+const GP_OLD=[['Встроенная графика',0],['AMD Radeon HD 7xxx/8xxx',300],['GeForce 720M',200],['GeForce 730M',250],['GeForce 820M',250],['GeForce 740M',350],['GeForce 830M',350],['GeForce 840M',450],['GeForce 920M',400],['GeForce 920MX',450],['GeForce 930M',500],['GeForce 930MX',550],['GeForce 940M',650],['GeForce 940MX',700],['GeForce MX110',600],['GeForce MX130',750],['GeForce 945M',750],['GeForce GT 750M',700],['GeForce GTX 750M',900],['GeForce GTX 850M',1100],['GeForce MX150',1500],['GeForce MX230',1400],['GeForce MX250',1800],['GeForce GTX 950M',1500],['GeForce GTX 960M',1900],['GeForce MX330',1800],['GeForce MX350',2200],['GeForce GTX 860M',1800],['GeForce GTX 965M',2500],['GeForce GTX 1050 Mobile',3200],['GeForce GTX 870M',3000],['GeForce GTX 970M',3800],['GeForce GTX 1050 Ti Mobile',3800],['GeForce GTX 1650 Mobile',4800],['GeForce GTX 980M',4500],['GeForce GTX 1060 Mobile',5500],['GeForce GTX 1650 Ti Mobile',5600],['GeForce GTX 1660 Ti Mobile',7500]];
+const GPU=GP.map(g=>g[0]);
+let cpic=0;
+const so=id=>$(id).selectedOptions[0].textContent;
+function vd(id,p,cap,hi,v){const e=$(id);if(!p){e.className='vd';e.textContent='';return}const r=p<=cap?['g','Отличная цена']:p<=hi?['b','Рыночная цена']:['r','Завышенная цена'],d=Math.round((p/v-1)*100);e.className='vd '+r[0];e.textContent=r[1]+' · '+(d>0?'+':'')+d+'% к рынку'}
+const IC={cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',gpu:'<rect x="2" y="7" width="20" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><circle cx="16" cy="12" r="2.5"/>',ram:'<rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 19v-3M12 19v-3M18 19v-3M6 12h2M11 12h2M16 12h2"/>',disk:'<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3"/>',scr:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>'};
+const ic=(k,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+const LAPSVG='<svg viewBox="0 0 120 90" width="100%" height="100%"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#8b3dff"/><stop offset="1" stop-color="#ff2e4d"/></linearGradient></defs><rect x="22" y="14" width="76" height="48" rx="5" fill="#0e0819" stroke="url(#lg)" stroke-width="2.5"/><rect x="28" y="20" width="64" height="36" rx="2" fill="url(#lg)" opacity=".25"/><path d="M10 68h100l-8 8H18z" fill="url(#lg)"/></svg>';
+function sumR(){
+ const g=so('l_gpu'),b=/GeForce/.test(g)?['nv','#76b900']:/AMD/.test(g)?['am','#ff2e4d']:['in','#3b8fff'];
+ const c=(t,i,col,cl)=>`<div class="chip ${cl||''}">${ic(i,col)}${t}</div>`;
+ const st=[+$('l_ssd').value?'SSD '+so('l_ssd'):'',+$('l_hdd').value?'HDD '+so('l_hdd'):''].filter(Boolean).join(' + ')||'Без диска';
+ $('l_chips').innerHTML=c(CPU[pv('l_cpu')]+' · '+so('l_gen').split(' — ')[0],'cpu','#3b8fff','in')+c(g,'gpu',b[1],b[0])+c(so('l_ram')+' ОЗУ','ram','#b66bff')+c(st,'disk','#b66bff')+c(so('l_diag')+' · '+so('l_res').split(' ·')[0],'scr','#b66bff');
+ if(!cpic)$('l_pic').innerHTML=LAPSVG;
+}
+/* типовые конфигурации: [модель, проц(0-3), поколение, GPU, ОЗУ, SSD, HDD, диагональ(индекс), разрешение(индекс)] */
+const MD=[['Asus X550C',1,3,'GeForce 720M',4,0,750,2,0],['Asus X555U',2,6,'GeForce 930M',8,0,1000,2,0],['Asus X541UJ',1,6,'GeForce 920M',4,0,500,2,0],['Asus A540L',1,5,'Встроенная графика',4,0,500,2,0],['Dell Inspiron 5758',1,5,'GeForce 920M',4,0,500,6,0],['HP Pavilion 14-al127TX',2,7,'GeForce 940MX',8,0,1000,1,1],['Lenovo Y470',3,2,'AMD Radeon HD 7xxx/8xxx',6,0,750,1,0],['Lenovo G50-70',2,4,'GeForce 820M',4,0,500,2,0],['Lenovo IdeaPad 320-15IKB',2,7,'GeForce MX150',8,0,1000,2,1],['Acer Aspire E5-571G',2,4,'GeForce 840M',8,0,1000,2,0],['Lenovo ThinkPad T440',2,4,'Встроенная графика',8,256,0,1,0],['Dell G3 15 3579',2,8,'GeForce GTX 1050 Mobile',8,128,1000,2,2],['HP Pavilion Gaming 15',2,8,'GeForce GTX 1050 Mobile',8,256,0,2,2],['Asus TUF FX505',3,8,'GeForce GTX 1650 Mobile',16,512,0,2,2]];
+const gg=x=>'GeForce '+x,II='Встроенная графика',AA='AMD Radeon HD 7xxx/8xxx';
+MD.push(
+['Asus X540LA',1,5,II,4,0,500,2,0],['Asus X541NA',0,7,II,4,0,500,2,0],['Asus X553MA',0,4,II,4,0,500,2,0],['Asus X550LD',2,4,gg('820M'),4,0,500,2,0],['Asus X550JK',3,4,gg('GTX 850M'),8,0,1000,2,0],['Asus X555LD',2,4,gg('820M'),4,0,500,2,0],['Asus X556UQ',2,7,gg('940MX'),8,0,1000,2,0],['Asus X570UD',2,8,gg('GTX 1050 Mobile'),8,128,1000,2,1],['Asus X580GD',2,8,gg('GTX 1050 Mobile'),8,0,1000,2,1],['Asus K56CB',2,3,gg('740M'),4,0,500,2,0],['Asus K53SV',2,2,gg('720M'),4,0,500,2,0],['Asus N56VZ',3,3,gg('740M'),8,0,750,2,1],['Asus G551JW',3,4,gg('GTX 960M'),8,0,1000,2,1],['Asus ROG Strix GL503',3,8,gg('GTX 1060 Mobile'),16,256,1000,2,2],['Asus ROG Strix GL703',3,8,gg('GTX 1060 Mobile'),16,256,1000,6,2],['Asus VivoBook X512FA',2,8,II,8,256,0,2,1],['Asus VivoBook X512FJ',2,8,gg('MX230'),8,256,0,2,1],['Asus ZenBook UX310UQ',2,6,gg('940MX'),8,256,0,0,1],
+['Acer Aspire E5-573G',2,5,gg('940M'),4,0,1000,2,0],['Acer Aspire E5-575G',2,7,gg('GTX 950M'),8,0,1000,2,1],['Acer Aspire ES1-531',0,4,II,4,0,500,2,0],['Acer Aspire 3 A315',1,7,II,4,0,1000,2,0],['Acer Aspire 5 A515-51G',2,8,gg('MX150'),8,0,1000,2,1],['Acer Aspire V3-571G',2,3,gg('740M'),6,0,750,2,0],['Acer Aspire 5750G',2,2,gg('720M'),4,0,500,2,0],['Acer Nitro 5 AN515-52',2,8,gg('GTX 1050 Mobile'),8,128,1000,2,2],['Acer Nitro 5 AN515-54',2,9,gg('GTX 1650 Mobile'),8,256,0,2,2],['Acer Predator Helios 300',3,8,gg('GTX 1060 Mobile'),16,256,1000,2,2],
+['HP 250 G6',1,7,II,4,0,500,2,0],['HP 250 G7',1,8,II,4,256,0,2,0],['HP 15-ay',1,6,gg('920M'),4,0,500,2,0],['HP 15-bs',1,6,II,4,0,500,2,0],['HP Pavilion 15-au',2,6,gg('940MX'),8,0,1000,2,0],['HP Pavilion 15-cc',2,8,gg('MX150'),8,0,1000,2,1],['HP Pavilion 15-cx',2,8,gg('GTX 1050 Mobile'),8,128,1000,2,2],['HP Pavilion dv6',3,2,AA,6,0,750,2,0],['HP Pavilion g6',1,2,II,4,0,500,2,0],['HP ProBook 450 G3',2,6,gg('930M'),8,0,500,2,0],['HP ProBook 450 G5',2,8,gg('930MX'),8,256,0,2,1],['HP EliteBook 840 G3',2,6,II,8,256,0,1,1],['HP Omen 15',3,8,gg('GTX 1060 Mobile'),16,256,1000,2,2],
+['Dell Inspiron 3542',1,4,gg('820M'),4,0,500,2,0],['Dell Inspiron 3537',1,4,gg('720M'),4,0,500,2,0],['Dell Inspiron 3567',1,7,II,4,0,1000,2,0],['Dell Inspiron 5547',2,4,gg('840M'),8,0,1000,2,0],['Dell Inspiron 7559',2,6,gg('GTX 960M'),8,0,1000,2,1],['Dell Inspiron 7577',2,7,gg('GTX 1060 Mobile'),8,128,1000,2,1],['Dell Inspiron N5110',2,2,gg('720M'),4,0,500,2,0],['Dell Latitude E6440',2,4,II,8,256,0,1,0],['Dell Latitude E7470',2,6,II,8,256,0,1,1],['Dell Latitude 5490',2,8,II,8,256,0,1,1],['Dell G5 15 5587',2,8,gg('GTX 1060 Mobile'),16,256,1000,2,2],['Dell G7 15 7588',3,8,gg('GTX 1060 Mobile'),16,256,1000,2,2],['Dell Alienware 15 R3',3,7,gg('GTX 1060 Mobile'),16,256,1000,2,1],
+['Lenovo IdeaPad 320-15ISK',1,6,gg('920MX'),4,0,1000,2,0],['Lenovo IdeaPad 320-15IAP',0,7,II,4,0,500,2,0],['Lenovo IdeaPad 330-15IKB',2,8,gg('MX150'),8,0,1000,2,1],['Lenovo IdeaPad 330-15ICH',2,8,gg('GTX 1050 Mobile'),8,256,1000,2,2],['Lenovo IdeaPad 520-15IKB',2,7,gg('MX150'),8,128,1000,2,1],['Lenovo IdeaPad 110-15ISK',1,6,II,4,0,500,2,0],['Lenovo IdeaPad 300-15',2,6,gg('920M'),4,0,1000,2,0],['Lenovo IdeaPad Z570',2,2,gg('720M'),4,0,500,2,0],['Lenovo IdeaPad G580',1,3,gg('720M'),4,0,500,2,0],['Lenovo IdeaPad B590',0,3,II,4,0,500,2,0],['Lenovo IdeaPad Y510P',3,4,gg('GT 750M'),8,0,1000,2,1],['Lenovo G500',1,3,gg('720M'),4,0,500,2,0],['Lenovo B50-70',1,4,gg('820M'),4,0,500,2,0],['Lenovo Legion Y520',2,7,gg('GTX 1050 Ti Mobile'),8,128,1000,2,2],['Lenovo Legion Y530',2,8,gg('GTX 1050 Mobile'),8,128,1000,2,2],['Lenovo Legion Y540',2,9,gg('GTX 1650 Mobile'),8,256,0,2,2],['Lenovo Legion Y7000',3,9,gg('GTX 1660 Ti Mobile'),16,512,0,2,2],['Lenovo ThinkPad T420',2,2,II,4,0,320,1,0],['Lenovo ThinkPad X230',2,3,II,4,0,320,0,0],['Lenovo ThinkPad E540',2,4,gg('740M'),4,0,500,2,0],['Lenovo ThinkPad L440',1,4,II,4,0,500,1,0],['Lenovo ThinkPad T450',2,5,II,8,256,0,1,0],['Lenovo ThinkPad X250',2,5,II,8,256,0,0,0],['Lenovo ThinkPad T460',2,6,II,8,256,0,1,1],['Lenovo ThinkPad T480',2,8,II,8,256,0,1,1],
+['MSI GE62',3,6,gg('GTX 960M'),8,0,1000,2,1],['MSI GE72',3,5,gg('GTX 965M'),8,0,1000,6,1],['MSI GL62M',2,7,gg('GTX 1050 Mobile'),8,128,1000,2,1],['MSI GL63',3,8,gg('GTX 1050 Ti Mobile'),8,128,1000,2,1],['MSI GF63',2,9,gg('GTX 1650 Mobile'),8,256,0,2,2],['MSI GP72',3,7,gg('GTX 1050 Mobile'),8,128,1000,6,1],
+['Toshiba Satellite L850',1,3,gg('730M'),4,0,500,2,0],['Toshiba Satellite C850',0,2,II,4,0,500,2,0],['Toshiba Satellite L50',2,4,gg('740M'),8,0,1000,2,0],['Samsung NP300E5C',1,3,II,4,0,500,2,0],['Samsung NP350V5C',2,3,gg('730M'),6,0,750,2,0],['Sony Vaio SVF15',2,3,gg('740M'),6,0,750,2,0],
+['Apple MacBook Air 13 2017',2,5,II,8,128,0,0,0],['Apple MacBook Pro 13 2015',2,5,II,8,128,0,0,3],['Apple MacBook Pro 13 2017',2,7,II,8,256,0,0,3],['Apple MacBook Pro 15 2015',3,4,II,16,256,0,2,3],['Huawei MateBook D',2,8,gg('MX150'),8,256,0,2,1],['Xiaomi Mi Notebook Air 13',2,8,gg('MX150'),8,256,0,0,1],['Xiaomi Mi Notebook Pro 15.6',2,8,gg('MX150'),8,256,0,2,1]
+);
+function fillModel(m){
+ const S=(id,i)=>{$(id).value=i;$(id).dispatchEvent(new Event('refresh'))};
+ const P=(id,i)=>{const c=$(id);c.dataset.v=i;[...c.children].forEach((x,j)=>x.classList.toggle('on',j===i))};
+ P('l_cpu',m[1]);S('l_gen',m[2]-1);S('l_gpu',Math.max(0,GPU.indexOf(m[3])));S('l_ram',RAM.indexOf(m[4]));S('l_ssd',SSD.indexOf(m[5]));S('l_hdd',HDD.indexOf(m[6]));S('l_diag',m[7]);S('l_res',m[8]);
+ $('l_hint').textContent='Типовая конфигурация этой модели — поправь поля ниже под свой экземпляр.';calc();
+}
+/* === ТАБЛИЦЫ РЫНКА (из скриншотов) === */
+const BATA=[0,1000,2000],CASEF2=[1,.925,.8,.75];
+const RAMA=[[-1000,-500],[-700,-300],[0,0],[250,500],[500,1000],[1000,1500],[1500,2500],[2000,3500],[2500,4000],[3000,5000],[3500,5500]];
+const SSDA=[[0,0],[400,800],[500,900],[800,1300],[1000,1500],[1300,2200],[1500,2500],[3000,4500]];
+const HDDA=[[0,0],[0,300],[0,400],[0,500],[250,750],[300,800],[500,1000],[800,1500]];
+const SCA=[[0,0],[500,1000],[1500,3000],[2000,4000],[3000,5000]];
+function cadj(c,g){const t=g<=4?0:g<=7?1:g<=10?2:3;if(c===0)return g>=8?-1000:-2000;if(c===1)return [-2000,0,2000,5000][t];if(c===2)return [0,2000,5000,8000][t];return [2000,4000,8000,12000][t]}
+function base(c,g){
+ const p=GP[+$('l_gpu').value],a=cadj(c,g),r=RAMA[+$('l_ram').value],s=SSDA[+$('l_ssd').value],h=HDDA[+$('l_hdd').value],d=+$('l_diag').value,rs=+$('l_res').value;
+ let x=SCA[rs];
+ if(rs===0&&d>=2)x=[0,500];
+ if((rs===1||rs===2)&&d>=5)x=[Math.max(x[0],1000),Math.max(x[1],2500)];
+ const n=(+$('l_ssd').value||+$('l_hdd').value)?0:-1500;
+ return [p[1]+a+r[0]+s[0]+h[0]+x[0]+n,p[2]+a+r[1]+s[1]+h[1]+x[1]+n];
+}
+/* iPhone: диапазоны ₽ по таблице; PEST — моделей нет в таблице (оценка) */
+const PR=[[7,11],[8,12],[9,13],[9,14],[12,18],[14,20],[10,15],[12,18],[15,22],[18,26],[13,19],[17,24],[22,31],[25,35],[21,29],[23,31],[27,38],[31,43],[27,37],[30,40],[36,49],[41,55],[28,38],[36,49],[39,53],[47,64],[53,72],[55,72],[50,68],[68,92],[75,105],[60,78],[85,110],[95,125]].map(r=>[r[0]*1000,r[1]*1000]);
+const PEST=[1,2,22,28,31,32,33];
+const PMEMS=[[0,1,2],[0,2,3],[0,2,3],[0,1,2],[0,2,3],[0,2,3],[0,1,2],[0,1,2],[1,2,3],[1,2,3],[1,2,3],[1,2,3],[1,2,3,4],[1,2,3,4],[1,2,3],[1,2,3],[1,2,3,4],[1,2,3,4],[1,2,3],[1,2,3],[1,2,3,4],[2,3,4],[1,2,3],[1,2,3],[1,2,3],[1,2,3,4],[2,3,4],[2,3],[2,3,4],[2,3,4],[2,3,4,5],[2,3],[2,3,4],[2,3,4,5]];
+const PMA=[[0,0],[0,0],[2000,4000],[4000,7000],[7000,12000],[12000,18000]];
+const PBA=[[0,0],[0,0],[-2000,-1000],[-4000,-2000],[-5000,-3000],[-7000,-4000],[-9000,-5000],[-5000,-2000]];
+const PCA=[[0,0],[-1000,-500],[-2000,-1000],[-4000,-1500]];
+const PSA=[[0,0],[-1000,-500],[-10000,-3000],[0,0],[0,0]],PSM=[[1,1],[1,1],[1,1],[.6,.75],[.5,.7]];
+const PPX=[[-8000,-3000,1,1],[0,0,.8,.9],[0,0,.9,.95],[0,0,.92,.97],[0,0,.75,.9],[0,0,.5,.7],[0,0,.15,.3],[0,0,.6,.75],[0,0,.8,.9],[0,0,.9,.95],[0,0,.95,.98]];
+/* цены поколений (₽), подогнаны под реальные продажи; 8+ поколения — прикидка */
+const GEN_V=[-500,0,2500,3200,3800,3900,6500,8500,10000,11500,14000,17000,20000,23000];
+/* телефоны: базовые рыночные цены (₽) под список PH */
+const PB=[6000,7000,8000,8000,11000,12500,9500,12000,16000,18500,12000,15000,21000,24500,19000,21000,28000,32000,23000,26000,36000,42000,28000,42000,47000,57000,65000,57000,62000,80000,90000,69000,95000,105000];
+const PMF=[.92,1,1.08,1.18,1.3,1.5],PBF=[1,.97,.94,.9,.86,.8,.88],PCF=[1,.97,.93,.88],PSF=[1,.96,.8,.7],PPF=[.8,.85,.93,.92,.8,.92,.6,.2,.6,.8,.92,.96];
+function pcalc(){
+ const mi=+$('p_model').value,pr=PR[mi];let lo=pr[0],hi=pr[1];
+ const a=PMA[+$('p_mem').value],b=PMA[PMEMS[mi][0]];
+ const bt=PBA[+$('p_bat').value],cs=PCA[+$('p_case').value],si=+$('p_scr').value,sc=PSA[si];
+ lo+=a[0]-b[0]+bt[0]+cs[0]+sc[0];hi+=a[1]-b[1]+bt[1]+cs[1]+sc[1];
+ let ml=PSM[si][0],mh=PSM[si][1];
+ if(!$('p_box').checked){ml*=.97;mh*=.97}
+ document.querySelectorAll('#p_prob input').forEach((c,i)=>{if(c.checked){const f=PPX[i];lo+=f[0];hi+=f[1];ml*=f[2];mh*=f[3]}});
+ lo=Math.max(pr[0]*.15,lo)*ml;hi=Math.max(pr[1]*.2,hi)*mh;
+ lo=Math.max(500,Math.round(lo/500)*500);hi=Math.max(lo,Math.round(hi/500)*500);
+ const v=Math.round((lo+hi)/1000)*500,d=Math.min(90,Math.max(0,+$('p_disc').value||0))/100;
+ $('p_est').textContent=rub(v);$('p_rng').textContent=rub(lo)+' – '+rub(hi);
+ $('p_cap').textContent=rub(v*(1-d));$('p_exp').textContent=rub(v*d);vd('p_vd',+$('p_buy').value,v*(1-d),hi,v);
+ $('p_nt').textContent=PEST.includes(mi)?'Этой модели нет в твоей таблице — цена ориентировочная, проверь по Авито.':'';
+}
+function pcalc_old(){
+ let v=PB[+$('p_model').value]*PMF[+$('p_mem').value]*PBF[+$('p_bat').value]*PCF[+$('p_case').value]*PSF[+$('p_scr').value];
+ if(!$('p_box').checked)v*=.96;
+ document.querySelectorAll('#p_prob input').forEach((c,i)=>{if(c.checked)v*=PPF[i]});
+ v=Math.max(500,Math.round(v/500)*500);
+ const d=Math.min(90,Math.max(0,+$('p_disc').value||0))/100;
+ $('p_est').textContent=rub(v);$('p_cap').textContent=rub(v*(1-d));$('p_exp').textContent=rub(v*d);
+}
+const RAM=[2,3,4,6,8,12,16,20,24,32,36];
+const SSD=[0,120,128,240,256,480,512,1000];
+const HDD=[0,250,320,500,640,750,1000,2000];
+const DIAG=['13.3"','14"','15.6"','16"','16.1"','17"','17.3"'];
+const RES=['HD 1366×768','Full HD 1920×1080 · TN','Full HD 1920×1080 · IPS','2K 2048×1080 / QHD 2560×1440','4K 3840×2160'];
+const BAT=['Держит','Слабо держит','Не держит'],BATF=[1,.95,.86];
+const CASE=['Отличное','Мелкие царапины/потёртости','Сильные царапины/вмятины','Трещины/сколы'],CASEF=[1,.97,.93,.88];
+const SCR=['Отличное','Царапины','Пятна/засветы','Полосы/битые пиксели'],SCRF=[1,.95,.85,.7];
+const KEY=['Отличная','Нет отдельных клавиш','Залипают клавиши','Не работает часть клавиатуры'],KEYF=[1,.95,.92,.82];
+const LP=[['Не включается',.45],['Нет изображения',.4],['Не заряжается',.85],['Перегревается / троттлит',.9],['Шумит / плохой кулер',.95],['Не работает тачпад',.92],['Не работает Wi-Fi',.93],['Не работает Bluetooth',.97],['Не работает звук',.92],['Не работает камера',.96],['Не работает USB-порт',.95],['Сломаны петли',.85],['Следы вскрытия / ремонта',.93],['Нет ОС / BIOS-пароль',.88]];
+
+/* ---- данные телефонов ---- */
+const PH=['iPhone XR','iPhone XS','iPhone XS Max','iPhone 11','iPhone 11 Pro','iPhone 11 Pro Max','iPhone 12 mini','iPhone 12','iPhone 12 Pro','iPhone 12 Pro Max','iPhone 13 mini','iPhone 13','iPhone 13 Pro','iPhone 13 Pro Max','iPhone 14','iPhone 14 Plus','iPhone 14 Pro','iPhone 14 Pro Max','iPhone 15','iPhone 15 Plus','iPhone 15 Pro','iPhone 15 Pro Max','iPhone 16e','iPhone 16','iPhone 16 Plus','iPhone 16 Pro','iPhone 16 Pro Max','iPhone 17','iPhone Air','iPhone 17 Pro','iPhone 17 Pro Max','iPhone 18','iPhone 18 Pro','iPhone 18 Pro Max'];
+const PMEM=['64 ГБ','128 ГБ','256 ГБ','512 ГБ','1 ТБ','2 ТБ'];
+const PBAT=['100–95%','94–90%','89–85%','84–80%','79–75%','74–70%','Ниже 70%','Неоригинальная АКБ'];
+const PCASE=['Идеальное','Небольшие царапины','Заметные царапины','Сколы корпуса'];
+const PSCR=['Идеальный','Царапины','Заменённый экран','Трещина экрана','Полосы/пятна/выгорание'];
+const PP=['Face ID не работает','Не работает основная камера','Не работает фронтальная камера','Динамик / микрофон','Не заряжается','Следы влаги','iCloud / блокировка','Нет сети / SIM','Wi-Fi / Bluetooth','Кнопки (питание/громкость)','Вспышка / True Tone'];
+
+/* ---- сборка UI ---- */
+pills('l_cpu',CPU,2);pills('l_type',TYPE,0);
+fill('l_gen',GEN);$('l_gen').value=7;
+fill('l_gpu',GPU);
+fill('l_ram',RAM.map(x=>x+' ГБ'));$('l_ram').value=4;
+fill('l_ssd',SSD.map(x=>x?(x>=1000?'1 ТБ':x+' ГБ'):'Нет'));
+fill('l_hdd',HDD.map(x=>x?(x>=1000?x/1000+' ТБ':x+' ГБ'):'Нет'));
+fill('l_diag',DIAG);$('l_diag').value=2;
+fill('l_res',RES);$('l_res').value=1;
+fill('l_bat',BAT);fill('l_case',CASE);fill('l_scr',SCR);fill('l_key',KEY);
+$('l_prob').innerHTML=LP.map((p,i)=>`<label><input type="checkbox" data-i="${i}"> ${p[0]}</label>`).join('');
+fill('p_model',PH);$('p_model').value=11;
+fill('p_mem',PMEM);fill('p_bat',PBAT);fill('p_case',PCASE);fill('p_scr',PSCR);
+$('p_prob').innerHTML=PP.map(p=>`<label><input type="checkbox"> ${p}</label>`).join('');
+
+/* ---- расчёт ноутбука ---- */
+function calc(){
+ const cpu=pv('l_cpu'),gen=+$('l_gen').value+1,game=pv('l_type');
+ let [lo,hi]=base(cpu,gen);let v=0;sumR();
+ 
+ 
+ 
+ 
+ 
+ const cf=CASEF2[+$('l_case').value],bt=BATA[+$('l_bat').value],mm=SCRF[+$('l_scr').value]*KEYF[+$('l_key').value];
+ lo=(lo*cf-bt)*mm;hi=(hi*cf-bt)*mm;v=(lo+hi)/2;
+ let pm=1;if(!$('l_chg').checked)pm*=.95;
+ document.querySelectorAll('#l_prob input:checked').forEach(c=>pm*=LP[+c.dataset.i][1]);
+ lo*=pm;hi*=pm;v=(lo+hi)/2;
+ lo=Math.max(500,Math.round(lo/100)*100);hi=Math.max(lo,Math.round(hi/100)*100);v=Math.max(1000,Math.round(v/100)*100);
+ $('l_est').textContent=rub(v);
+ $('l_range').textContent=rub(lo)+' – '+rub(hi);
+ const dd=Math.min(90,Math.max(0,+$('l_disc').value||0))/100;
+ $('l_cap').textContent=rub(v*(1-dd));$('l_exp').textContent=rub(v*dd);vd('l_vd',+$('l_buy').value,v*(1-dd),hi,v);
+ const pr=(+$('l_sell').value||0)-(+$('l_buy').value||0);
+ const e=$('l_profit');e.textContent=rub(pr);e.className=pr>=0?'good':'bad';
+ const q=(+$('p_sell').value||0)-(+$('p_buy').value||0);
+ const f=$('p_profit');f.textContent=rub(q);f.className=q>=0?'good':'bad';
+ pcalc();
+ return v;
+}
+document.querySelectorAll('input,select').forEach(e=>{e.addEventListener('input',calc);e.addEventListener('change',calc)});
+calc();
+
+/* ---- красивые выпадающие списки ---- */
+const closeAll=()=>document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));
+function enh(s){
+ const w=document.createElement('div');w.className='dd';
+ const b=document.createElement('button');b.type='button';b.className='ddb';
+ const p=document.createElement('div');p.className='ddp';
+ s.parentNode.insertBefore(w,s);w.append(s,b,p);s.style.display='none';
+ const render=()=>{b.innerHTML='<span>'+s.selectedOptions[0].textContent+'</span><i>▾</i>';
+  p.innerHTML=[...s.options].map(o=>`<div class="ddo${o.selected?' on':''}" data-v="${o.value}">${o.textContent}</div>`).join('')};
+ render();
+ s.addEventListener('refresh',render);
+ b.onclick=e=>{e.stopPropagation();const open=!w.classList.contains('open');closeAll();if(open){w.classList.add('open');const r=w.getBoundingClientRect();p.classList.toggle('up',r.bottom+270>innerHeight&&r.top>270);const on=p.querySelector('.on');if(on)p.scrollTop=on.offsetTop-60}};
+ p.onclick=e=>{e.stopPropagation();const o=e.target.closest('.ddo');if(!o)return;s.value=o.dataset.v;s.dispatchEvent(new Event('change'));render();w.classList.remove('open')};
+}
+document.addEventListener('click',closeAll);
+document.querySelectorAll('select').forEach(enh);
+
+function refreshMem(){const o=PMEMS[+$('p_model').value];$('p_mem').innerHTML=o.map(i=>`<option value="${i}">${PMEM[i]}</option>`).join('');$('p_mem').dispatchEvent(new Event('refresh'))}
+$('p_model').addEventListener('change',()=>{refreshMem();calc()});
+refreshMem();calc();
+
+
+let lastM=null;
+$('l_name').addEventListener('input',()=>{const q=$('l_name').value.trim().toLowerCase();if(q.length<5){lastM=null;$('l_hint').textContent='';return}const m=MD.find(x=>x[0].toLowerCase()===q)||MD.find(x=>q.includes(x[0].toLowerCase()));});
+$('l_name').addEventListener('input',()=>{const q=$('l_name').value.trim().toLowerCase(),nm=$('l_nm'),sg=$('l_sg');const r=q.length<2?[]:MD.map((m,i)=>[m,i]).filter(x=>x[0][0].toLowerCase().includes(q)).slice(0,10);if(!r.length){nm.classList.remove('open');return}sg.innerHTML=r.map(x=>`<div class="ddo" data-i="${x[1]}">${x[0][0]}</div>`).join('');nm.classList.add('open')});
+$('l_sg').addEventListener('click',e=>{e.stopPropagation();const o=e.target.closest('.ddo');if(!o)return;const m=MD[+o.dataset.i];$('l_name').value=m[0];$('l_nm').classList.remove('open');fillModel(m);loadPic(m[0])});
+var lastU='';
+async function recognize(f){
+ const h=$('l_hint');h.textContent='Распознаю по фото… (до минуты)';
+ try{
+  if(typeof claude==='undefined'){h.textContent='Распознавание работает только внутри Claude: открой сайт по карточке публикации в чате. В обычном браузере и в скачанном файле его нет.';return}
+  const s=await claude.use('sample');
+  if(!s||!(await s.limits()).images){h.textContent='Авто-распознавание недоступно — выбери модель вручную.';return}
+  const p='На фото ноутбук. Определи марку и модель (по наклейкам, надписям, внешнему виду) и его типовую конфигурацию. Ответь ТОЛЬКО JSON: {"model":"Марка Модель","cpu":"pentium|i3|i5|i7","gen":число 1-14,"gpu":"название Nvidia GeForce, например 940MX, или none","ram":ГБ,"ssd":ГБ или 0,"hdd":ГБ или 0,"diag":дюймы,"confidence":0-1}. Неуверен в поле — укажи типовое. Если ноутбука нет: {"error":"no"}';
+  const p2='На фото может быть ноутбук (наклейки, надписи), скриншот объявления или характеристик, CPU-Z, «О системе» или любой текст про ноутбук. Определи модель и характеристики: что указано на фото или в тексте — бери точно, остальное по модели типовое. Ответь ТОЛЬКО JSON без пояснений: {"model":"Марка Модель","cpu":"pentium|i3|i5|i7","gen":поколение Intel числом 1-14 (по номеру процессора: i5-6200U это 6, i7-2670QM это 2),"gpu":"только номер Nvidia GeForce, например 940MX или GTX 1050, иначе none","ram":ГБ,"ssd":ГБ или 0,"hdd":ГБ или 0,"diag":дюймы,"res":0=HD 1366x768 1=FullHD TN 2=FullHD IPS 3=2K 4=4K,"price":цена в рублях или 0,"confidence":0-1}. Если про ноутбук ничего нет: {"error":"no"}';
+  const r=await s.json(p2,{images:[f],modelTier:'default'});
+  if(!r||r.error||!r.model){h.textContent='Ноутбук на фото не найден.';return}
+  const near=(a,x)=>{let b=0;a.forEach((v,i)=>{if(Math.abs(v-x)<Math.abs(a[b]-x))b=i});return a[b]};
+  const nm=t=>String(t).toLowerCase().replace(/geforce|gtx|gt|nvidia|mobile|\s/g,'');
+  const gi=GPU.findIndex(n=>nm(n)===nm(r.gpu||'none')),g=Math.min(14,Math.max(1,+r.gen||5));
+  const d=near([13.3,14,15.6,16,16.1,17,17.3],+r.diag||15.6);
+  const m=[r.model,Math.max(0,['pentium','i3','i5','i7'].indexOf(String(r.cpu).toLowerCase())),g,gi>0?GPU[gi]:II,near(RAM,+r.ram||4),near(SSD,+r.ssd||0),near(HDD,+r.hdd||0),[13.3,14,15.6,16,16.1,17,17.3].indexOf(d),(r.res==null?(g>=6?1:0):Math.min(4,Math.max(0,+r.res||0)))];
+  $('l_name').value=r.model;fillModel(m);if(+r.price>0){$('l_buy').value=Math.round(+r.price);calc()}
+  h.textContent='Распознано: '+r.model+(r.confidence?' ('+Math.round(r.confidence*100)+'%)':'')+' — проверь поля ниже.';
+  try{localStorage.setItem('ph:'+r.model.toLowerCase(),lastU)}catch(e){}
+ }catch(e){h.textContent=e&&e.code==='not_granted'?'Нужно разрешить доступ к Claude, чтобы распознать фото.':'Не удалось распознать (ошибка: '+((e&&(e.code||e.message))||e)+'). Выбери модель вручную.'}
+}
+function showPic(u){lastU=u;cpic=1;$('l_pic').innerHTML='<img alt="" src="'+u+'">'}
+function loadPic(n){let u=null;try{u=localStorage.getItem('ph:'+n.toLowerCase())}catch(e){}if(u)showPic(u);else{cpic=0;sumR()}}
+$('l_pick').addEventListener('click',()=>$('l_file').click());
+$('l_name').addEventListener('click',e=>e.stopPropagation());
+$('l_file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,320/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.75);showPic(u);try{const n=$('l_name').value.trim().toLowerCase();if(n)localStorage.setItem('ph:'+n,u)}catch(e){}const k2=Math.min(1,1400/Math.max(im.width,im.height)),c2=document.createElement('canvas');c2.width=im.width*k2;c2.height=im.height*k2;c2.getContext('2d').drawImage(im,0,0,c2.width,c2.height);c2.toBlob(b=>b&&recognize(b),'image/jpeg',.85)};im.src=r.result};r.readAsDataURL(f)});
+calc();
+
+/* ---- вкладки ---- */
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('.pill');if(!b)return;
+ document.querySelectorAll('.tabs .pill').forEach(x=>x.classList.toggle('on',x===b));
+ $('lap').classList.toggle('hide',b.dataset.tab!=='lap');$('ph').classList.toggle('hide',b.dataset.tab!=='ph');$('bg').classList.toggle('hide',b.dataset.tab!=='bg')};
+
+/* ---- сохранение ---- */
+let list=[];
+try{list=JSON.parse(localStorage.getItem('shur')||'[]')}catch(e){}
+const persist=()=>{try{localStorage.setItem('shur',JSON.stringify(list))}catch(e){}};
+function draw(){
+ $('saved').innerHTML=list.length?list.map((s,i)=>`<div class="item"><div><b>${s.t}</b> ${String(s.n).replace(/[<>&]/g,'')}<br><span style="color:var(--m)">${s.d}</span><br>Купил ${rub(s.b)} · Продал ${rub(s.s)} · <span class="${s.p>=0?'good':'bad'}">прибыль ${rub(s.p)}</span></div><button class="x" data-i="${i}">✕</button></div>`).join(''):'<div class="note">Пока пусто.</div>';
+}
+$('saved').onclick=e=>{const b=e.target.closest('.x');if(!b)return;list.splice(+b.dataset.i,1);persist();draw()};
+const sel=id=>$(id).selectedOptions[0].textContent;
+$('l_save').onclick=()=>{
+ const b=+$('l_buy').value||0,s=+$('l_sell').value||0;
+ list.unshift({t:'💻',n:$('l_name').value||'Ноутбук',d:`${CPU[pv('l_cpu')]}, ${GEN[+$('l_gen').value].split(' — ')[0]} · ${sel('l_gpu')} · ${sel('l_ram')} · SSD ${sel('l_ssd')} · оценка ≈ ${rub(calc())}`,b,s,p:s-b});
+ persist();draw()};
+$('p_save').onclick=()=>{
+ const b=+$('p_buy').value||0,s=+$('p_sell').value||0;
+ list.unshift({t:'📱',n:sel('p_model'),d:`${sel('p_mem')} · АКБ ${sel('p_bat')} · ${sel('p_case')}`,b,s,p:s-b});
+ persist();draw()};
+draw();
+/* ===== PROFILE ===== */
+const E=x=>String(x==null?'':x).replace(/[<>&"]/g,'');
+const kf=n=>{const a=Math.abs(n),t=a>=1000?(Math.round(a/100)/10).toLocaleString('ru-RU')+'к':String(Math.round(a));return(n<0?'−':'')+t+' ₽'};
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('l_date').value=$('p_date').value=today();
+const flash=b=>{const t=b.textContent;b.textContent='✓ Сохранено в Profile';setTimeout(()=>b.textContent=t,1500)};
+$('l_save').onclick=function(){
+ const b=+$('l_buy').value||0,s=+$('l_sell').value||0;
+ const st=[+$('l_ssd').value?'SSD '+so('l_ssd'):'',+$('l_hdd').value?'HDD '+so('l_hdd'):''].filter(Boolean).join(' + ')||'без диска';
+ list.unshift({k:'l',t:'💻',n:$('l_name').value.trim()||'Ноутбук',dt:$('l_date').value||today(),c:CPU[pv('l_cpu')]+' · '+so('l_gen').split(' — ')[0],g:so('l_gpu'),r:so('l_ram'),st,d:'',b,s,p:s-b});
+ persist();flash(this)};
+$('p_save').onclick=function(){
+ const b=+$('p_buy').value||0,s=+$('p_sell').value||0;
+ list.unshift({k:'p',t:'📱',n:so('p_model'),dt:$('p_date').value||today(),c:so('p_mem'),g:'АКБ '+so('p_bat'),r:so('p_case'),st:'',d:'',b,s,p:s-b});
+ persist();flash(this)};
+function renderHist(){
+ const MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+ const grp={};list.forEach(s=>{const k=(s.dt||'').slice(0,7)||'0';(grp[k]=grp[k]||[]).push(s)});
+ const keys=Object.keys(grp).sort().reverse();
+ const sum=a=>({t:a.reduce((x,s)=>x+s.s,0),c:a.reduce((x,s)=>x+s.b,0),p:a.reduce((x,s)=>x+s.p,0),n:a.length});
+ const card=(title,a,hl)=>{const m=sum(a);return `<div class="mc${hl?' hl':''}"><div class="mt">${title}<span>${m.n} сделок</span></div><div class="mr"><div>💰<small>Оборот</small><b>${kf(m.t)}</b></div><div>🧾<small>Затраты</small><b>${kf(m.c)}</b></div><div>📈<small>Прибыль</small><b class="${m.p>=0?'good':'bad'}">${kf(m.p)}</b></div></div></div>`};
+ $('pf_m').innerHTML=list.length?card('Всего за всё время',list,1)+keys.map(k=>card(k==='0'?'Без даты':MN[+k.slice(5)-1]+' '+k.slice(0,4),grp[k])).join(''):'<div class="card note">Пока нет сделок. Сохрани первую во вкладке Laptop или Phone.</div>';
+ const dtf=d=>d?d.split('-').reverse().join('.'):'—';
+ const sp=s=>{
+  if(s.k==='p')return `<span class="chip">${ic('disk','#b66bff')}${E(s.c)}</span><span class="chip">🔋 ${E(s.g)}</span><span class="chip">📱 ${E(s.r)}</span>`;
+  if(!s.c)return s.d?`<span class="chip">📝 ${E(s.d)}</span>`:'';
+  const gb=/GeForce/.test(s.g)?['nv','#76b900']:/AMD/.test(s.g)?['am','#ff2e4d']:['in','#3b8fff'];
+  return `<span class="chip in">${ic('cpu','#3b8fff')}${E(s.c)}</span><span class="chip ${gb[0]}">${ic('gpu',gb[1])}${E(s.g)}</span><span class="chip">${ic('ram','#b66bff')}${E(s.r)}</span><span class="chip">${ic('disk','#b66bff')}${E(s.st)}</span>`};
+ $('pf_h').innerHTML=list.length?list.map((s,i)=>[s,i]).sort((a,b)=>(b[0].dt||'').localeCompare(a[0].dt||'')).map(([s,i])=>`<div class="hi"><div class="hh"><span>📅 ${dtf(s.dt)}</span><button class="x" data-i="${i}">✕</button></div><div class="hn">${s.t||'💻'} ${E(s.n)}</div><div class="chips" style="min-width:0">${sp(s)}</div><div class="hm"><span>💸 Купил<b>${rub(s.b)}</b></span><span>💰 Продал<b>${rub(s.s)}</b></span><span>📈 Прибыль<b class="${s.p>=0?'good':'bad'}">${rub(s.p)}</b></span></div></div>`).join(''):'<div class="note">Пока пусто.</div>';
+}
+$('pf_h').onclick=e=>{const b=e.target.closest('.x');if(!b)return;list.splice(+b.dataset.i,1);persist();renderProfile()};
+let inPf=false;
+$('pfb').onclick=()=>{inPf=!inPf;$('pf').classList.toggle('hide',!inPf);document.querySelector('.tabs').classList.toggle('hide',inPf);
+ const on=document.querySelector('.tabs .pill.on').dataset.tab;
+ $('lap').classList.toggle('hide',inPf||on!=='lap');$('ph').classList.toggle('hide',inPf||on!=='ph');$('bg').classList.toggle('hide',inPf||on!=='bg');
+ if(inPf)renderProfile();
+ $('pfb').textContent=inPf?'← Назад':'👤 Profile';scrollTo(0,0)};
+/* ===== РАСХОДЫ И НАГРАДЫ ===== */
+const MN2=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const CE=['🛒 Авито','💻 Ноутбук','🔧 Запчасти','🍔 Еда','📦 Прочее'];
+let exp=[];try{exp=JSON.parse(localStorage.getItem('shur_exp')||'[]')}catch(e){}
+const persistE=()=>{try{localStorage.setItem('shur_exp',JSON.stringify(exp))}catch(e){}};
+const mk=d=>(d||'').slice(0,7);
+const sh=(k,d)=>{let [y,m]=k.split('-').map(Number);m+=d;while(m<1){m+=12;y--}while(m>12){m-=12;y++}return y+'-'+String(m).padStart(2,'0')};
+const mlab=k=>MN2[+k.slice(5)-1]+' '+k.slice(0,4);
+const df=d=>d?d.split('-').reverse().join('.'):'—';
+let pm=today().slice(0,7);
+pills('e_cat',CE,0);$('e_date').value=today();
+function stats(){
+ const m={},g=k=>m[k]=m[k]||{k,inc:0,buy:0,ex:0,n:0,cat:{}};
+ list.forEach(s=>{const o=g(mk(s.dt)||'0');o.inc+=s.s||0;o.buy+=s.b||0;o.n++});
+ exp.forEach(e=>{const o=g(mk(e.dt)||'0');o.ex+=e.a;o.cat[e.c]=(o.cat[e.c]||0)+e.a});
+ bags.forEach(x=>{const o=g(mk(x.dt)||'0');o.inc+=x.inc;o.bag=(o.bag||0)+x.cost;o.bi=(o.bi||0)+x.inc;o.bq=(o.bq||0)+x.qs;o.bp=(o.bp||0)+x.p;o.bst=(o.bst||0)+Math.max(0,x.qb-x.qs)*x.pb});
+ Object.values(m).forEach(o=>{o.out=o.buy+o.ex+(o.bag||0);o.net=o.inc-o.out});
+ return m;
+}
+function renderMonths(){
+ const S=stats(),ks=Object.keys(S).sort().reverse(),tot={inc:0,out:0,net:0,n:0};
+ ks.forEach(k=>{const o=S[k];tot.inc+=o.inc;tot.out+=o.out;tot.net+=o.net;tot.n+=o.n});
+ const card=(t,o,hl,sub)=>`<div class="mc${hl?' hl':''}"><div class="mt">${t}<span>${o.n} сделок</span></div><div class="mr"><div>💰<small>Доход</small><b>${kf(o.inc)}</b></div><div>🧾<small>Расход</small><b>${kf(o.out)}</b></div><div>📈<small>Заработок</small><b class="${o.net>=0?'good':'bad'}">${kf(o.net)}</b></div></div>${sub||''}</div>`;
+ $('pf_m').innerHTML=ks.length?card('Всего за всё время',tot,1)+ks.map(k=>card(k==='0'?'Без даты':mlab(k),S[k],0,`<div class="note" style="margin-top:8px">Закупка ${rub(S[k].buy)} · Сумки ${rub(S[k].bag||0)} · Доп. расходы ${rub(S[k].ex)}</div>`)).join(''):'<div class="card note">Пока нет данных.</div>';
+}
+function renderExp(){
+ const S=stats(),o=S[pm]||{inc:0,buy:0,ex:0,n:0,cat:{},out:0,net:0},po=S[sh(pm,-1)];
+ $('pm_t').textContent=mlab(pm);
+ $('e_sum').innerHTML=`<div class="sm"><div><span>💰 Доход</span><b>${rub(o.inc)}</b></div><div><span>🧾 Расход</span><b>${rub(o.out)}</b></div><div class="net"><span>📈 Общий заработок</span><b class="${o.net>=0?'good':'bad'}">${rub(o.net)}</b></div></div>`;
+ const rows=[['🧾 Закупка устройств',o.buy],['👜 Закупка сумок',o.bag||0]].concat(CE.map((n,i)=>[n,o.cat[i]||0]));
+ $('e_tb').innerHTML='<table class="tb"><tr><th>Категория</th><th>Сумма</th><th>Доля</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${rub(r[1])}</td><td>${o.out?Math.round(r[1]/o.out*100):0}%</td></tr>`).join('')+`<tr class="tot"><td>Итого</td><td>${rub(o.out)}</td><td>${o.out?100:0}%</td></tr></table>`;
+ const c=[];
+ if(!o.n&&!o.ex&&!o.bq&&!o.bag)c.push('За этот месяц данных пока нет.');
+ else{
+  c.push(`${o.net>=0?'✅':'⚠️'} Общий заработок: ${o.net>=0?'+':''}${rub(o.net)}.`);
+  if(o.inc>0)c.push(`📊 Заработок составляет ${Math.round(o.net/o.inc*100)}% от дохода.`);
+  if(o.n)c.push(`💻 Средняя прибыль со сделки (без доп. расходов): ${rub((o.inc-(o.bi||0)-o.buy)/o.n)}.`);
+  if(o.bag||o.bq)c.push(`👜 Сумки: продано ${o.bq||0} шт, прибыль с проданных ${rub(o.bp||0)}.`);
+  if(o.bst>0)c.push(`📦 На складе остались сумки на ${rub(o.bst)} — эти деньги уже учтены в расходах.`);
+  const big=rows.slice().sort((a,b)=>b[1]-a[1])[0];
+  if(big[1]>0)c.push(`🔎 Самая большая статья расходов: ${big[0].replace(/^\S+\s/,'')} (${Math.round(big[1]/o.out*100)}%).`);
+  if(o.inc>0&&o.ex/o.inc>.15)c.push(`✂️ Доп. расходы забирают ${Math.round(o.ex/o.inc*100)}% дохода — стоит их сократить.`);
+  if(po&&(po.inc||po.ex)){const d=o.net-po.net;c.push(`📅 К прошлому месяцу: заработок ${d>=0?'вырос':'снизился'} на ${rub(Math.abs(d))}.`)}
+ }
+ $('e_con').innerHTML='<h2 style="margin-top:16px">ВЫВОДЫ ЗА МЕСЯЦ</h2>'+c.map(x=>`<div style="font-size:13px;margin:7px 0">${x}</div>`).join('');
+ const L=exp.map((e,i)=>[e,i]).filter(x=>mk(x[0].dt)===pm).sort((a,b)=>b[0].dt.localeCompare(a[0].dt));
+ $('e_list').innerHTML=L.length?L.map(([e,i])=>`<div class="hi" style="padding:9px 12px;margin-top:8px"><div class="hh"><span>${df(e.dt)} · ${CE[e.c]||''}${e.n?' · '+E(e.n):''}</span><span style="display:flex;gap:8px;align-items:center"><b style="color:var(--t);font-size:14px">${rub(e.a)}</b><button class="x" data-i="${i}">✕</button></span></div></div>`).join(''):'<div class="note">Расходов за этот месяц нет.</div>';
+}
+function renderAw(){
+ const S=stats(),ks=Object.keys(S).filter(k=>k!=='0').sort(),V=ks.map(k=>S[k]);
+ const mx=f=>V.reduce((a,o)=>Math.max(a,f(o)),0);
+ const deals=list.length,tot=Object.values(S).reduce((a,o)=>a+o.net,0),best=list.reduce((a,s)=>Math.max(a,s.p||0),0);
+ let st=0,run=0,pk=null;
+ ks.forEach(k=>{if(S[k].net>0){run=(pk&&sh(pk,1)===k&&run>0)?run+1:1;pk=k}else{run=0;pk=null}st=Math.max(st,run)});
+ const thrift=V.filter(o=>o.inc>=20000&&o.out<=o.inc*.6).length;
+ const A=[
+ ['🥉','Первая сделка','Сохрани первую сделку',deals,1,'n'],
+ ['🥉','10 сделок','Закрой 10 сделок',deals,10,'n'],
+ ['🥈','50 сделок','Закрой 50 сделок',deals,50,'n'],
+ ['🥇','100 сделок','Закрой 100 сделок',deals,100,'n'],
+ ['🥉','Доход 50 000 ₽','Достигни дохода 50 000 ₽ за месяц',mx(o=>o.inc),50000,'r'],
+ ['🥈','Доход 100 000 ₽','Достигни дохода 100 000 ₽ за месяц',mx(o=>o.inc),100000,'r'],
+ ['🏆','Доход 200 000 ₽','Достигни дохода 200 000 ₽ за месяц',mx(o=>o.inc),200000,'r'],
+ ['🥉','Чистыми 20 000 ₽','Заработай 20 000 ₽ чистой выручки за месяц',mx(o=>o.net),20000,'r'],
+ ['🥈','Чистыми 50 000 ₽','Заработай 50 000 ₽ чистыми за месяц',mx(o=>o.net),50000,'r'],
+ ['🥇','Копилка 100 000 ₽','Общий заработок за всё время 100 000 ₽',tot,100000,'r'],
+ ['🥉','Удачная сделка','Заработай 5 000 ₽ на одной сделке',best,5000,'r'],
+ ['🥈','Крупный куш','Заработай 10 000 ₽ на одной сделке',best,10000,'r'],
+ ['🔥','Горячая серия','3 прибыльных месяца подряд',st,3,'n'],
+ ['⚡','Быстрый месяц','5 сделок за один месяц',mx(o=>o.n),5,'n'],
+ ['🧠','Экономный','Месяц с доходом от 20 000 ₽, где расходы ≤ 60% дохода',thrift,1,'n'],
+ ['👜','Первая сумка','Продай первую сумку',BG().sold,1,'n'],
+ ['👜','5 сумок','Продай 5 сумок',BG().sold,5,'n'],
+ ['👜','15 сумок','Продай 15 сумок',BG().sold,15,'n'],
+ ['🛍️','50 сумок','Продай 50 сумок',BG().sold,50,'n'],
+ ['💼','Сумки: 10 000 ₽','Заработай 10 000 ₽ на сумках',BG().prof,10000,'r'],
+ ['💼','Сумки: 30 000 ₽','Заработай 30 000 ₽ на сумках',BG().prof,30000,'r'],
+ ['👑','Сумки: 100 000 ₽','Заработай 100 000 ₽ на сумках',BG().prof,100000,'r'],
+ ['🛒','Сумочный месяц','Продай 10 сумок за один месяц',BG().mm,10,'n'],
+ ['💎','Дорогая сумка','Заработай 2 000 ₽ на одной сумке',BG().per,2000,'r']];
+ const ok=A.filter(a=>a[3]>=a[4]).length,lv=ok>=10?['👑','Легенда']:ok>=6?['💎','Профи']:ok>=3?['🔥','Перекуп']:['🌱','Новичок'];
+ $('pv_aw').innerHTML=`<div class="mc hl"><div class="mt">${lv[0]} Уровень: ${lv[1]}<span>${ok} из ${A.length}</span></div><div class="bar"><i style="width:${ok/A.length*100}%"></i></div></div><div class="card"><h2>НАГРАДЫ</h2>`+A.map(a=>{const p=Math.max(0,Math.min(1,a[3]/a[4])),d=a[3]>=a[4],f=a[5]==='r'?rub:(x=>String(x));return `<div class="aw ${d?'ok':'lk'}"><div class="ic">${a[0]}</div><div class="tx"><b>${a[1]}${d?' ✓':''}</b><small>${a[2]}</small><div class="bar"><i style="width:${p*100}%"></i></div><small>${f(Math.max(0,a[3]))} / ${f(a[4])}</small></div></div>`}).join('')+'</div>';
+}
+function renderProfile(){renderHist();renderMonths();renderBagH();renderExp();renderAw()}
+function pfv(v){['hist','exp','aw'].forEach(x=>$('pv_'+x).classList.toggle('hide',x!==v));document.querySelectorAll('#pnav [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+$('pnav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)pfv(b.dataset.v)};
+$('pn_add').onclick=()=>{pfv('exp');$('e_amt').focus()};
+$('pm_prev').onclick=()=>{pm=sh(pm,-1);renderExp()};
+$('pm_next').onclick=()=>{pm=sh(pm,1);renderExp()};
+$('e_add').onclick=function(){
+ const a=Math.round(+$('e_amt').value);
+ if(!(a>0)){$('e_msg').textContent='Введи сумму больше нуля.';return}
+ exp.unshift({dt:$('e_date').value||today(),c:pv('e_cat'),a,n:$('e_note').value.trim()});
+ persistE();pm=mk(exp[0].dt)||pm;$('e_amt').value='';$('e_note').value='';$('e_msg').textContent='';
+ renderProfile();flash(this);
+};
+$('e_list').onclick=e=>{const b=e.target.closest('.x');if(!b)return;exp.splice(+b.dataset.i,1);persistE();renderProfile()};
+/* ===== BAGS ===== */
+let bags=[];try{bags=JSON.parse(localStorage.getItem('shur_bags')||'[]')}catch(e){}
+const persistB=()=>{try{localStorage.setItem('shur_bags',JSON.stringify(bags))}catch(e){}};
+function BG(){
+ const sold=bags.reduce((a,x)=>a+x.qs,0),prof=bags.reduce((a,x)=>a+x.p,0),per=bags.reduce((a,x)=>Math.max(a,x.qs?x.p/x.qs:0),0),m={};
+ bags.forEach(x=>{const k=mk(x.dt)||'0';m[k]=(m[k]||0)+x.qs});
+ return{sold,prof,per,mm:Math.max(0,...Object.entries(m).filter(e=>e[0]!=='0').map(e=>e[1]))};
+}
+function bcalc(){
+ const qb=+$('b_qb').value||0,pb=+$('b_pb').value||0,qs=+$('b_qs').value||0,ps=+$('b_ps').value||0,p=qs*(ps-pb),st=Math.max(0,qb-qs);
+ $('b_c1').textContent=rub(qs*ps);const e=$('b_c2');e.textContent=rub(p);e.className=p>=0?'good':'bad';
+ $('b_c3').textContent=st+' шт · '+rub(st*pb);
+}
+['b_qb','b_pb','b_qs','b_ps'].forEach(id=>$(id).addEventListener('input',bcalc));
+$('b_date').value=today();
+$('b_save').onclick=function(){
+ const qb=Math.max(0,Math.round(+$('b_qb').value||0)),qs=Math.max(0,Math.round(+$('b_qs').value||0)),pb=+$('b_pb').value||0,ps=+$('b_ps').value||0;
+ if(!qb&&!qs){$('b_msg').textContent='Введи количество купленных или проданных сумок.';return}
+ $('b_msg').textContent='';
+ bags.unshift({n:$('b_brand').value.trim()||'Сумка',mat:so('b_mat'),typ:so('b_type'),qb,qs,pb,ps,dt:$('b_date').value||today(),cost:qb*pb,inc:qs*ps,p:qs*(ps-pb)});
+ persistB();flash(this);
+};
+function renderBagH(){
+ $('pf_b').innerHTML=bags.length?bags.map((x,i)=>[x,i]).sort((a,b)=>(b[0].dt||'').localeCompare(a[0].dt||'')).map(([x,i])=>`<div class="hi"><div class="hh"><span>📅 ${df(x.dt)}</span><button class="x" data-i="${i}">✕</button></div><div class="hn">👜 ${E(x.n)}</div><div class="chips" style="min-width:0"><span class="chip">🧵 ${E(x.mat)}</span><span class="chip">🏷️ ${E(x.typ)}</span><span class="chip">📦 Купил ${x.qb} шт</span><span class="chip">✅ Продал ${x.qs} шт</span></div><div class="hm"><span>💸 Закупка<b>${rub(x.cost)}</b></span><span>💰 Выручка<b>${rub(x.inc)}</b></span><span>📈 Прибыль<b class="${x.p>=0?'good':'bad'}">${rub(x.p)}</b></span></div></div>`).join(''):'<div class="note">Пока нет сумок.</div>';
+}
+$('pf_b').onclick=e=>{const b=e.target.closest('.x');if(!b)return;bags.splice(+b.dataset.i,1);persistB();renderProfile()};
+/* ===== ЭКСПОРТ / ИМПОРТ ===== */
+$('d_exp').onclick=()=>{
+ const t=JSON.stringify({v:1,list,exp,bags});
+ $('d_txt').value=t;$('d_txt').select();
+ try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='shur-resale-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove()}catch(e){}
+ $('d_msg').textContent='Готово: файл скачан, а текст появился в поле ниже. Если файл не скачался, скопируй текст и сохрани в заметки или Telegram.';
+};
+function impData(t){
+ let d;try{d=JSON.parse(t)}catch(e){$('d_msg').textContent='Не получилось прочитать данные: неверный формат.';return}
+ if(!d||typeof d!=='object'){$('d_msg').textContent='Не получилось прочитать данные: неверный формат.';return}
+ const N=x=>Number.isFinite(+x);
+ const add=(arr,src,ok)=>{if(!Array.isArray(src))return 0;const have=new Set(arr.map(x=>JSON.stringify(x)));let n=0;src.forEach(x=>{const k=JSON.stringify(x);if(x&&typeof x==='object'&&ok(x)&&!have.has(k)){arr.push(x);have.add(k);n++}});return n};
+ const a=add(list,d.list,x=>N(x.b)&&N(x.s)&&N(x.p)),b=add(exp,d.exp,x=>N(x.a)&&+x.a>0&&typeof x.dt==='string'),c=add(bags,d.bags,x=>N(x.qb)&&N(x.qs)&&N(x.cost)&&N(x.inc)&&N(x.p));
+ persist();persistE();persistB();renderProfile();
+ $('d_msg').textContent='Импортировано: сделок '+a+', расходов '+b+', сумок '+c+'.';
+}
+$('d_imp').onclick=()=>$('d_file').click();
+$('d_file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>impData(String(r.result));r.readAsText(f);e.target.value=''};
+$('d_pst').onclick=()=>impData($('d_txt').value);
+</script>
+</body>
+</html>
